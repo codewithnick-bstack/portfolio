@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-body:      #0a0a0a;
+  --bg-surface:   #111111;
+  --bg-elevated:  #191919;
+  --bg-overlay:   #222222;
+
+  --text-primary:   #e8e8e8;
+  --text-secondary: #a1a1aa;
+  --text-muted:     #52525b;
+
+  --border:       rgba(255,255,255,0.06);
+  --border-hover: rgba(255,255,255,0.14);
+
+  --accent:        #22d3ee;
+  --accent-dim:    rgba(34,211,238,0.08);
+  --accent-glow:   rgba(34,211,238,0.15);
+
+  --green:  #22c55e;
+  --ease:   cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Noise texture overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.15);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-body);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+}
+
+/* Background glow blobs */
+.bg-glows {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-glow-1 {
+  position: absolute;
+  top: -15%;
+  right: 5%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(34,211,238,0.04) 0%, transparent 65%);
+  filter: blur(80px);
+}
+
+.bg-glow-2 {
+  position: absolute;
+  bottom: 5%;
+  left: -8%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(167,139,250,0.04) 0%, transparent 65%);
+  filter: blur(100px);
+}
+
+@keyframes slide-enter {
+  0%   { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0);    opacity: 1; }
+}
+
+.slide-enter {
+  animation: slide-enter 0.65s var(--ease) both;
+}
+
+.slide-enter-1 { animation-delay: 0ms; }
+.slide-enter-2 { animation-delay: 90ms; }
+.slide-enter-3 { animation-delay: 180ms; }
+.slide-enter-4 { animation-delay: 270ms; }
+.slide-enter-5 { animation-delay: 360ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-enter { animation: none; }
+}
+
+/* ── Resume / CV shared styles ─────────────────────────────────────── */
+.resume-section-heading,
+.cv-section-heading {
+  font-size: 10px;
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #52525b;
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.resume-list,
+.cv-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resume-list li,
+.cv-list li {
+  font-size: 12.5px;
+  color: #52525b;
+  line-height: 1.6;
+  padding-left: 14px;
+  position: relative;
+}
+
+.resume-list li::before,
+.cv-list li::before {
+  content: '\2013';
+  position: absolute;
+  left: 0;
+  color: #333;
+}
+
+.cv-dot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #333;
+  margin: 0 8px;
+  vertical-align: middle;
+}
+
+@media print {
+  body { background: white !important; color: black !important; }
+  body::after { display: none !important; }
+  .bg-glows { display: none !important; }
+  a { color: #0066cc !important; text-decoration: underline !important; }
+
+  .resume-page, .cv-page { max-width: 100% !important; padding: 0 !important; }
+
+  .resume-section-heading, .cv-section-heading {
+    color: #888 !important;
+    border-bottom-color: #ddd !important;
+  }
+
+  .resume-list li, .cv-list li { color: #444 !important; }
+  .resume-list li::before, .cv-list li::before { color: #999 !important; }
+
+  .cv-dot { background: #999 !important; }
+}
